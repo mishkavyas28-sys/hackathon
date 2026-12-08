@@ -2,10 +2,10 @@
 
 > **Prototype Disclaimer:** All traffic volumes, adaptive signal timings, map geometry, and school commute safety scores in this prototype are **simulated illustrative data** for planning and demonstration purposes. It does not claim live municipal CCTV/sensor integration or automated AI image recognition.
 
-## Architecture
+## Architecture (Pure Python — No Node.js / Next.js Required)
 
-- **Frontend (`frontend/`)**: Next.js (App Router, TypeScript, Tailwind CSS) + Leaflet & OpenStreetMap (no API key required)
-- **Backend (`backend/`)**: Python FastAPI + SQLite (`project_flow.db`) + local hazard photo upload storage (`backend/uploads/`)
+- **Backend & Web Server (`backend/main.py`)**: Python FastAPI + SQLite (`project_flow.db`) + local hazard photo upload storage (`backend/uploads/`)
+- **Frontend UI (`backend/static/`)**: Pure HTML5, CSS3, and Vanilla JavaScript + locally vendored Leaflet (`1.9.4`) & OpenStreetMap (no Node.js, npm, Next.js, or Google Maps API key required)
 - **Repository**: Linked to [mishkavyas28-sys/hackathon](https://github.com/mishkavyas28-sys/hackathon)
 
 ## Features
@@ -16,9 +16,7 @@
 4. **Citizen Hazard-Report Form** — Submit potholes, streetlight outages, footpath obstructions, or missing signage with optional photo upload (stored in SQLite + local disk, and mirrored in browser `localStorage`).
 5. **School Commute Route-Safety Demonstration** — Dynamically scores key Jabalpur school corridors based on lighting, footpath coverage, crossing guards, weather, time of day, and nearby active hazards.
 
-## Running Locally
-
-### Terminal 1 — Python FastAPI Backend (`http://localhost:8000`)
+## Running Locally (Single Terminal — Python Only)
 
 ```powershell
 cd backend
@@ -28,14 +26,5 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-API docs available at: `http://localhost:8000/docs`
-
-### Terminal 2 — Next.js Frontend (`http://localhost:3000`)
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000` in your browser.
+- **Web App / Dashboard:** `http://localhost:8000`
+- **API Docs (Swagger UI):** `http://localhost:8000/docs`

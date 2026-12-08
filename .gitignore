@@ -5,12 +5,6 @@ backend/*.db
 backend/uploads/*
 !backend/uploads/.gitkeep
 
-# Next.js
-frontend/node_modules/
-frontend/.next/
-frontend/out/
-frontend/.env*
-
 # OS / Editor
 .DS_Store
 Thumbs.db
