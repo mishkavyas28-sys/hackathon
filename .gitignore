@@ -1,9 +1,9 @@
-# Python
-backend/.venv/
-backend/__pycache__/
-backend/*.db
-backend/uploads/*
-!backend/uploads/.gitkeep
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env*
 
 # OS / Editor
 .DS_Store
